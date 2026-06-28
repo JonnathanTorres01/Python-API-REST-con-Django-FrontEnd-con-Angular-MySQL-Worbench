@@ -1,0 +1,49 @@
+<h2>Gestión de Asignaciones</h2>
+
+<!-- FORMULARIO -->
+<div>
+  <input [(ngModel)]="nuevaAsignacion.profesor" placeholder="Profesor">
+  <input [(ngModel)]="nuevaAsignacion.aula" placeholder="Aula">
+  <input [(ngModel)]="nuevaAsignacion.curso" placeholder="Curso">
+  <input [(ngModel)]="nuevaAsignacion.dia" placeholder="Dia">
+  <input [(ngModel)]="nuevaAsignacion.hora_inicio" placeholder="Hora Inicio">
+  <input [(ngModel)]="nuevaAsignacion.hora_fin" placeholder="Hora Fin">
+
+
+  <button (click)="guardarAsignacion()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+
+  <button *ngIf="editando" (click)="resetFormulario()">Cancelar</button>
+</div>
+
+<hr>
+
+<p>Total asignaciones: {{ asignaciones.length }}</p>
+
+<!-- TABLA -->
+<table border="1">
+  <tr>
+    <th>Profesor</th>
+    <th>Aula</th>
+    <th>Curso</th>
+    <th>Dia</th>
+    <th>Hora Inicio</th>
+    <th>Hora Fin</th>
+    <th>Acciones</th>
+  </tr>
+
+  <tr *ngFor="let asignacion of asignaciones">
+    <td>{{ asignacion.profesor }}</td>
+    <td>{{ asignacion.aula }}</td>
+    <td>{{ asignacion.curso }}</td>
+    <td>{{ asignacion.dia }}</td>
+    <td>{{ asignacion.hora_inicio }}</td>
+    <td>{{ asignacion.hora_fin }}</td>
+
+    <td>
+      <button (click)="editarAsignacion(asignacion)">Editar</button>
+      <button (click)="eliminarAsignacion(asignacion.id)">Eliminar</button>
+    </td>
+  </tr>
+</table>

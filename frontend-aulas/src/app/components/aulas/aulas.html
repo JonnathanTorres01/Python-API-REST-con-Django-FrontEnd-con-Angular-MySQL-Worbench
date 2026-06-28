@@ -1,0 +1,50 @@
+<h2>Gestión de Aulas</h2>
+
+<!-- FORMULARIO -->
+<div>
+  <input [(ngModel)]="nuevaAula.codigo" placeholder="Código">
+  <input [(ngModel)]="nuevaAula.nombre" placeholder="Nombre">
+  <input [(ngModel)]="nuevaAula.capacidad" type="number" placeholder="Capacidad">
+  <input [(ngModel)]="nuevaAula.ubicacion" placeholder="Ubicación">
+
+  <label>
+    Disponible:
+    <input type="checkbox" [(ngModel)]="nuevaAula.disponible">
+  </label>
+
+  <button (click)="guardarAula()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+
+  <button *ngIf="editando" (click)="resetFormulario()">Cancelar</button>
+</div>
+
+<hr>
+
+<p>Total aulas: {{ aulas.length }}</p>
+
+
+<!-- TABLA -->
+<table border="1">
+  <tr>
+    <th>Código</th>
+    <th>Nombre</th>
+    <th>Capacidad</th>
+    <th>Ubicación</th>
+    <th>Disponible</th>
+    <th>Acciones</th>
+  </tr>
+
+  <tr *ngFor="let aula of aulas">
+    <td>{{ aula.codigo }}</td>
+    <td>{{ aula.nombre }}</td>
+    <td>{{ aula.capacidad }}</td>
+    <td>{{ aula.ubicacion }}</td>
+    <td>{{ aula.disponible }}</td>
+
+    <td>
+      <button (click)="editarAula(aula)">Editar</button>
+      <button (click)="eliminarAula(aula.id)">Eliminar</button>
+    </td>
+  </tr>
+</table>

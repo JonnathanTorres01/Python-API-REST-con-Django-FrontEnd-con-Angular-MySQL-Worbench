@@ -1,0 +1,60 @@
+<h2>Gestión de Profesores</h2>
+
+<!-- FORMULARIO -->
+<div>
+  <input [(ngModel)]="nuevoProfesor.id" placeholder="Id">
+  <input [(ngModel)]="nuevoProfesor.cedula" placeholder="Cedula">
+  <input [(ngModel)]="nuevoProfesor.nombre" placeholder="Nombre">
+  <input [(ngModel)]="nuevoProfesor.correo" placeholder="Correo">
+  <input [(ngModel)]="nuevoProfesor.telefono" type="number" placeholder="Telefono">
+  <input [(ngModel)]="nuevoProfesor.especialidad" placeholder="Especialidad">
+  <input [(ngModel)]="nuevoProfesor.activo" placeholder="Activo">
+
+
+
+  <label>
+    Activo:
+    <input type="checkbox" [(ngModel)]="nuevoProfesor.activo">
+  </label>
+
+  <button (click)="guardarProfesor()">
+    {{ editando ? 'Actualizar' : 'Guardar' }}
+  </button>
+
+  <button *ngIf="editando" (click)="resetFormulario()">Cancelar</button>
+</div>
+
+<hr>
+
+<p>Total profesores: {{ profesores.length }}</p>
+
+
+<!-- TABLA -->
+<table border="1">
+  <tr>
+    <th>Id</th>
+    <th>Cedula</th>
+    <th>Nombre</th>
+    <th>Correo</th>
+    <th>Telefono</th>
+    <th>Especialidad</th>
+    <th>Activo</th>
+    <th>Acciones</th>
+  </tr>
+
+  <tr *ngFor="let profesor of profesores">
+    <td>{{ profesor.id }}</td>
+    <td>{{ profesor.cedula }}</td>
+    <td>{{ profesor.nombre }}</td>
+    <td>{{ profesor.correo }}</td>
+    <td>{{ profesor.telefono }}</td>
+    <td>{{ profesor.especialidad }}</td>
+    <td>{{ profesor.activo }}</td>
+
+
+    <td>
+      <button (click)="editarProfesor(profesor)">Editar</button>
+      <button (click)="eliminarProfesor(profesor.id)">Eliminar</button>
+    </td>
+  </tr>
+</table>

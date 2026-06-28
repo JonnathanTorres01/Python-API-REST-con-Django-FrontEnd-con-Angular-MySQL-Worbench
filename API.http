@@ -1,0 +1,128 @@
+###
+
+POST http://127.0.0.1:8000/api-token-auth/
+Content-Type: application/json
+
+{
+"username": "username",
+"password": "123"
+}
+
+### Listar aulas
+GET http://127.0.0.1:8000/api/aulas/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Accept: application/json
+
+### Crear aula
+POST http://127.0.0.1:8000/api/aulas/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Content-Type: application/json
+
+{
+  "codigo": "3",
+  "nombre": "Aula D",
+  "capacidad": 35,
+  "ubicacion": "Edificio de Abajo D",
+  "disponible": true
+}
+
+
+### Actualizar aula por ID
+PUT http://127.0.0.1:8000/api/aulas/2/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Content-Type: application/json
+
+{
+  "codigo": "2",
+  "nombre": "Aula C",
+  "capacidad": 30,
+  "ubicacion": "Abajo C",
+  "disponible": true
+}
+
+### Eliminar aula por ID
+DELETE http://127.0.0.1:8000/api/aulas/4/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+
+
+
+### Listar profesores
+GET http://127.0.0.1:8000/api/profesores/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Accept: application/json
+
+
+
+### Crear profesor
+POST http://127.0.0.1:8000/api/profesores/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Content-Type: application/json
+
+{
+  "cedula": "602289695",
+  "nombre": "Delia",
+  "correo": "delia@ucr.ac.cr",
+  "telefono": "8888-8888",
+  "especialidad": "Software",
+  "activo": true
+}
+
+
+### Actualizar profesor por ID
+PUT http://127.0.0.1:8000/api/profesores/2/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Content-Type: application/json
+
+{
+  "cedula": "602289695",
+  "nombre": "Delia",
+  "correo": "delia@ucr.ac.cr",
+  "telefono": "99991010",
+  "especialidad": "Software",
+  "activo": true
+}
+
+### Eliminar profesor por ID
+DELETE http://127.0.0.1:8000/api/profesores/2/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+
+
+
+
+### Listar asignaciones
+GET http://127.0.0.1:8000/api/asignaciones/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Accept: application/json
+
+
+### Crear asignación
+POST http://127.0.0.1:8000/api/asignaciones/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Content-Type: application/json
+
+{
+  "profesor": 2,
+  "aula": 5,
+  "curso": "Laboratorio de Redes",
+  "dia": "Martes",
+  "hora_inicio": "08:00:00",
+  "hora_fin": "10:00:00"
+}
+
+### Actualizar asignación por ID
+PUT http://127.0.0.1:8000/api/asignaciones/1/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
+Content-Type: application/json
+
+{
+  "profesor": 2,
+  "aula": 5,
+  "curso": "Bases de Datos",
+  "dia": "Martes",
+  "hora_inicio": "09:00:00",
+  "hora_fin": "11:00:00"
+}
+
+### Eliminar asignación por ID
+DELETE http://127.0.0.1:8000/api/asignaciones/1/
+Authorization: Token a2f7cde3e2366d8a99482050cc324cf706ec20ef
